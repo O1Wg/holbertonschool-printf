@@ -31,6 +31,7 @@ print_fn get_print_func(char c);
 int print_char(va_list *ap);
 int print_string(va_list *ap);
 int print_percent(va_list *ap);
+int print_int(va_list *ap);
 
 int _putchar(char c);
 int write_all(const char *s, int len);

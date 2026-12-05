@@ -43,6 +43,42 @@ int print_percent(va_list *ap)
 }
 
 /**
+ * print_int - prints the next argument as a signed decimal number
+ * @ap: pointer to the argument list
+ *
+ * Description: the digits are built from the end of a small array. The
+ * number is turned into an unsigned int first, because -INT_MIN does not
+ * fit in an int.
+ *
+ * Return: the number of characters printed, or -1 on error
+ */
+int print_int(va_list *ap)
+{
+	char buf[12];
+	unsigned int u;
+	int n;
+	int i;
+
+	n = va_arg(*ap, int);
+	if (n < 0)
+		u = 0 - (unsigned int)n;
+	else
+		u = (unsigned int)n;
+	i = 12;
+	do {
+		i--;
+		buf[i] = '0' + u % 10;
+		u /= 10;
+	} while (u != 0);
+	if (n < 0)
+	{
+		i--;
+		buf[i] = '-';
+	}
+	return (write_all(buf + i, 12 - i));
+}
+
+/**
  * get_print_func - finds the print function for a specifier
  * @c: the conversion specifier character
  *
@@ -54,6 +90,8 @@ print_fn get_print_func(char c)
 		{'c', print_char},
 		{'s', print_string},
 		{'%', print_percent},
+		{'d', print_int},
+		{'i', print_int},
 		{'\0', NULL}
 	};
 	int i;
