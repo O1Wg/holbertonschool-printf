@@ -92,6 +92,7 @@ print_fn get_print_func(char c)
 		{'%', print_percent},
 		{'d', print_int},
 		{'i', print_int},
+		{'b', print_binary},
 		{'\0', NULL}
 	};
 	int i;
