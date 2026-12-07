@@ -55,16 +55,16 @@ int print_octal(va_list *ap)
  */
 int print_hex(va_list *ap)
 {
-	return (print_base(va_arg(*ap, unsinged int), 16, "0123456789abcdef"));
+	return (print_base(va_arg(*ap, unsigned int), 16, "0123456789abcdef"));
 }
 
 /**
  * print_hex_upper - prints the next argument as uppercase hexadecimal
  * @ap: pointer to the argument list
  *
- * Return: the number of characters prined, or -1 on error
+ * Return: the number of characters printed, or -1 on error
  */
 int print_hex_upper(va_list *ap)
 {
-	return (print_base(va_arg(*ap, unsinged int), 16, "0123456789ABCDEF"));
+	return (print_base(va_arg(*ap, unsigned int), 16, "0123456789ABCDEF"));
 }
