@@ -96,6 +96,7 @@ print_fn get_print_func(char c)
 		{'u', print_unsigned},
 		{'o', print_octal},
 		{'x', print_hex},
+		{'X', print_hex_upper},
 		{'x', print_hex_upper},
 		{'\0', NULL}
 	};
