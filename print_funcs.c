@@ -93,6 +93,10 @@ print_fn get_print_func(char c)
 		{'d', print_int},
 		{'i', print_int},
 		{'b', print_binary},
+		{'u', print_unsigned},
+		{'o', print_octal},
+		{'x', print_hex},
+		{'x', print_hex_upper},
 		{'\0', NULL}
 	};
 	int i;
